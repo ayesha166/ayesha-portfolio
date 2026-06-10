@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Javed — AI & Python Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D0D10;
+    --bg2: #17171F;
+    --bg3: #1F1F2B;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.16);
+    --text: #EEEEF8;
+    --muted: #FFFFFF;
+    --accent: #7EC8E3;
+    --accent2: #A8DFF0;
+    --accent-bg: rgba(126,200,227,0.12);
+    --green: #5EEBA0;
+    --green-bg: rgba(94,235,160,0.11);
+    --amber: #FFC04A;
+    --amber-bg: rgba(255,192,74,0.11);
+    --rose: #F08080;
+    --rose-bg: rgba(240,128,128,0.11);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,13,16,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--border2);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent2);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent2); }
+
+  /* LAYOUT */
+  main { max-width: 800px; margin: 0 auto; padding: 120px 2rem 80px; }
+  section { margin-bottom: 72px; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* HERO */
+  .hero { padding-top: 16px; }
+  .hero-name {
+    font-size: clamp(38px, 6vw, 54px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .hero-name span { color: var(--accent2); }
+  .hero-role {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .hero-bio {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 28px;
+  }
+  .hero-contacts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .contact-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--bg3);
+    border: 0.5px solid var(--border2);
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-chip:hover { border-color: var(--accent2); color: var(--accent2); }
+  .contact-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* SECTION TITLE */
+  .sec-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid var(--border2);
+    font-family: var(--mono);
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 12px; }
+  .exp-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .exp-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .exp-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .exp-role { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .exp-meta {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent2);
+    background: var(--accent-bg);
+    border: 0.5px solid rgba(126,200,227,0.22);
+    border-radius: 4px;
+    padding: 2px 9px;
+  }
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    padding: 2px 9px;
+    border: 0.5px solid var(--border2);
+    border-radius: 4px;
+    background: var(--bg3);
+  }
+  .exp-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .badge-cert { background: var(--green-bg); color: var(--green); border: 0.5px solid rgba(94,235,160,0.25); }
+  .badge-pending { background: var(--amber-bg); color: var(--amber); border: 0.5px solid rgba(255,192,74,0.25); }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .exp-bullets li {
+    font-size: 13.5px; color: var(--muted); line-height: 1.65;
+    padding-left: 14px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '';
+    position: absolute; left: 0; top: 9px;
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .skill-block {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .skill-block:hover { border-color: var(--accent); }
+  .skill-cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag {
+    font-size: 12px;
+    background: var(--bg3);
+    color: var(--text);
+    border-radius: 4px;
+    padding: 3px 9px;
+    border: 0.5px solid var(--border2);
+  }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 14px; }
+  .proj {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 12px;
+    padding: 20px 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .proj:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .proj-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 12px;
+    margin-bottom: 10px;
+  }
+  .proj-name { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .proj-badge {
+    font-size: 10px; font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+  .badge-ml { background: var(--accent-bg); color: var(--accent2); border: 0.5px solid rgba(126,200,227,0.25); }
+  .badge-nlp { background: var(--green-bg); color: var(--green); border: 0.5px solid rgba(94,235,160,0.25); }
+  .badge-bi { background: var(--amber-bg); color: var(--amber); border: 0.5px solid rgba(255,192,74,0.25); }
+  .badge-ai { background: var(--rose-bg); color: var(--rose); border: 0.5px solid rgba(240,128,128,0.25); }
+  .proj-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+  .proj-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ptag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    background: var(--accent-bg);
+    border-radius: 4px;
+    padding: 3px 9px;
+    border: 0.5px solid rgba(126,200,227,0.22);
+  }
+
+  /* EDUCATION */
+  .edu-list { display: flex; flex-direction: column; gap: 12px; }
+  .edu-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: var(--accent); }
+  .edu-badge {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--accent-bg);
+    border: 1px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent2);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .edu-deg { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .edu-inst { font-size: 13px; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
+  .edu-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .epill {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--bg3);
+    border: 0.5px solid var(--border2);
+    border-radius: 4px;
+    padding: 3px 10px;
+  }
+
+  /* CERTS */
+  .cert-list { display: flex; flex-direction: column; gap: 8px; }
+  .cert-item {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 8px;
+    padding: 13px 16px;
+    display: flex; align-items: center; gap: 12px;
+    transition: border-color 0.2s;
+  }
+  .cert-item:hover { border-color: var(--accent); }
+  .cert-dot {
+    width: 7px; height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .cert-name { font-size: 13.5px; color: var(--text); font-weight: 500; flex: 1; }
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent2);
+    background: var(--accent-bg);
+    border: 0.5px solid rgba(126,200,227,0.22);
+    border-radius: 4px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  /* COMPETENCIES */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+  }
+  .comp {
+    background: var(--bg2);
+    border: 0.5px solid var(--border2);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 9px;
+    transition: color 0.2s, border-color 0.2s;
+    font-weight: 500;
+  }
+  .comp:hover { color: var(--text); border-color: var(--accent); }
+  .comp-dot {
+    width: 6px; height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 0.5px solid var(--border2);
+    font-family: var(--mono);
+  }
+
+  @media (max-width: 520px) {
+    main { padding: 96px 1.25rem 60px; }
+    nav { padding: 0 1.25rem; }
+    .nav-links { gap: 16px; }
+    .exp-top { flex-direction: column; gap: 6px; }
+    .proj-top { flex-direction: column; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ayesha.dev</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="eyebrow">Open to full-time opportunities</div>
+    <h1 class="hero-name">Ayesha <span>Javed</span></h1>
+    <p class="hero-role">AI &amp; Python Developer · GCU Lahore</p>
+    <p class="hero-bio">Computer Science graduate with hands-on internship experience in AI, machine learning, and Python development. Skilled in building intelligent systems — from classification models to conversational chatbots — and turning data into actionable insights through clean visualisations.</p>
+    <div class="hero-contacts" id="contact">
+      <a class="contact-chip" href="tel:+923160045136">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.07 2.18 2 2 0 012.03 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        0316-0045136
+      </a>
+      <a class="contact-chip" href="tel:+923320004568">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.07 2.18 2 2 0 012.03 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        0332-0004568
+      </a>
+      <a class="contact-chip" href="mailto:ayeshajav02@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        ayeshajav02@gmail.com
+      </a>
+      <span class="contact-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Lahore, Pakistan
+      </span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-title">Experience</div>
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div class="exp-role">AI Intern</div>
+          <span class="exp-badge badge-pending">Cert. Pending</span>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-company">Systems Limited</span>
+          <span class="exp-period">Mar '25 — May '25</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Worked on AI and Data Science tasks using real-world datasets.</li>
+          <li>Designed interactive dashboards in Microsoft Power BI and Excel.</li>
+          <li>Supported data-driven decision-making through visualisation and reporting.</li>
+          <li>Assisted in data cleaning, transformation, and analysis pipelines.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div class="exp-role">Python Developer Intern</div>
+          <span class="exp-badge badge-cert">Certified</span>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-company">CloudNeurix</span>
+          <span class="exp-period">Dec '24 — Mar '25</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Designed and developed AI-based chatbots for customer interaction.</li>
+          <li>Contributed to AI interviewer systems and automated résumé analysers.</li>
+          <li>Implemented Python scripts for data processing and task automation.</li>
+          <li>Participated in requirement analysis and solution design discussions.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div class="exp-role">AI Intern</div>
+          <span class="exp-badge badge-cert">Certified</span>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-company">Systems Limited</span>
+          <span class="exp-period">Jun '23 — Aug '23</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Assisted in building AI-driven applications and cloud-based systems.</li>
+          <li>Performed data preprocessing, feature engineering, and model evaluation.</li>
+          <li>Worked with supervised ML algorithms for classification tasks.</li>
+          <li>Collaborated with senior engineers to test and improve model accuracy.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-title">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-cat">Languages</div>
+        <div class="skill-tags">
+          <span class="stag">Python</span><span class="stag">JavaScript</span><span class="stag">C++</span><span class="stag">C#</span><span class="stag">C</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Web</div>
+        <div class="skill-tags">
+          <span class="stag">HTML</span><span class="stag">CSS</span><span class="stag">JavaScript</span><span class="stag">WordPress</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">ML &amp; AI</div>
+        <div class="skill-tags">
+          <span class="stag">Scikit-learn</span><span class="stag">Pandas</span><span class="stag">NumPy</span><span class="stag">NLP</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Databases</div>
+        <div class="skill-tags">
+          <span class="stag">SQL</span><span class="stag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Tools</div>
+        <div class="skill-tags">
+          <span class="stag">Git</span><span class="stag">GitHub</span><span class="stag">Power BI</span><span class="stag">Excel</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Concepts</div>
+        <div class="skill-tags">
+          <span class="stag">Model Training</span><span class="stag">Classification</span><span class="stag">Data Viz</span><span class="stag">BI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-title">Projects</div>
+    <div class="projects-list">
+
+      <div class="proj">
+        <div class="proj-top">
+          <div class="proj-name">Fake News Detection Web Application</div>
+          <span class="proj-badge badge-ml">ML · Final Year</span>
+        </div>
+        <p class="proj-desc">Machine learning system that classifies news articles as real or fake. Involved extensive data preprocessing, feature extraction, and evaluation of multiple classification models, all integrated into a user-friendly Streamlit web interface.</p>
+        <div class="proj-stack">
+          <span class="ptag">Python</span><span class="ptag">Scikit-learn</span><span class="ptag">Pandas</span><span class="ptag">NumPy</span><span class="ptag">Streamlit</span>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <div class="proj-name">AI Chatbot Development</div>
+          <span class="proj-badge badge-nlp">NLP</span>
+        </div>
+        <p class="proj-desc">Conversational chatbots built for multiple use cases with NLP-based response handling. Focused on improving user experience, response accuracy, and contextual coherence across different domains.</p>
+        <div class="proj-stack">
+          <span class="ptag">Python</span><span class="ptag">NLP</span><span class="ptag">Chatbot Design</span>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <div class="proj-name">Data Visualisation Dashboards</div>
+          <span class="proj-badge badge-bi">BI</span>
+        </div>
+        <p class="proj-desc">Analytical dashboards built in Microsoft Power BI to surface trends, KPIs, and business insights for stakeholders. Improved reporting clarity and reduced time-to-insight for decision-makers.</p>
+        <div class="proj-stack">
+          <span class="ptag">Power BI</span><span class="ptag">Excel</span><span class="ptag">Data Analysis</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="sec-title">Education</div>
+    <div class="edu-list">
+
+      <div class="edu-card">
+        <div class="edu-badge">WD</div>
+        <div>
+          <div class="edu-deg">Web Development Course</div>
+          <div class="edu-inst">University of the Punjab</div>
+          <div class="edu-pills">
+            <span class="epill">Sep '25 — Nov '25</span>
+            <span class="epill">Lahore, Pakistan</span>
+            <span class="epill">HTML · CSS · JS · WordPress</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-badge">BS</div>
+        <div>
+          <div class="edu-deg">BS (Hons) in Computer Science</div>
+          <div class="edu-inst">Government College University Lahore</div>
+          <div class="edu-pills">
+            <span class="epill">2020 — 2024</span>
+            <span class="epill">Lahore, Pakistan</span>
+            <span class="epill">AI · ML · Databases · Software Engineering</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-badge">FSc</div>
+        <div>
+          <div class="edu-deg">FSc Pre-Engineering</div>
+          <div class="edu-inst">Lahore College for Women University</div>
+          <div class="edu-pills">
+            <span class="epill">2018 — 2020</span>
+            <span class="epill">Lahore, Pakistan</span>
+            <span class="epill">Maths · Physics · Chemistry</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section>
+    <div class="sec-title">Certifications &amp; Training</div>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-name">Internship Certificate — Artificial Intelligence</div>
+        <span class="cert-issuer">Systems Limited</span>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-name">Hands-on Training — Data Visualisation (Power BI &amp; Excel)</div>
+        <span class="cert-issuer">Systems Limited</span>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-name">Internship Certificate — Python Development</div>
+        <span class="cert-issuer">CloudNeurix</span>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div class="cert-name">Web Development Course Certificate</div>
+        <span class="cert-issuer">Univ. of Punjab</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENCIES -->
+  <section>
+    <div class="sec-title">Core Competencies</div>
+    <div class="comp-grid">
+      <div class="comp"><span class="comp-dot"></span>Artificial Intelligence &amp; ML</div>
+      <div class="comp"><span class="comp-dot"></span>Python Development</div>
+      <div class="comp"><span class="comp-dot"></span>Web Application Development</div>
+      <div class="comp"><span class="comp-dot"></span>Data Analysis &amp; Visualisation</div>
+      <div class="comp"><span class="comp-dot"></span>Database Design &amp; Management</div>
+      <div class="comp"><span class="comp-dot"></span>Problem Solving &amp; Analytical Thinking</div>
+      <div class="comp"><span class="comp-dot"></span>Team Collaboration</div>
+      <div class="comp"><span class="comp-dot"></span>Version Control &amp; Documentation</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>built by ayesha javed · 2025</footer>
+
+</body>
+</html>
